@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Wrapped 2026</title>
+<meta name="claude:search" content="A Spotify Wrapped-style recap of one person's work year, shown as a stack of tappable story cards with big numbers on bright color fields and twinkling stars. Each card is one stat about events, signups, interviews, onboarding and a promotion, ending on a look ahead to next year. It is an open template: the stats live in one list so anyone can copy it and make their own year-in-review.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--ink:#14123b;--paper:#fffdf6;--bg:#2433ff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow:hidden;transition:background .5s ease;display:grid;place-items:center}
+.stage{position:relative;width:min(440px,100vw);height:min(820px,100dvh);display:flex;flex-direction:column}
+.bars{position:absolute;inset:14px 16px auto;display:flex;gap:5px;z-index:5}
+.bars i{flex:1;height:4px;border-radius:4px;background:color-mix(in srgb,var(--fg,#fff) 30%,transparent);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:var(--fg,#fff);transition:width .3s}
+.deck{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:0}
+.deck::-webkit-scrollbar{display:none}
+@media(min-width:500px){.deck{border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.28)}.stage{padding:18px 0}.bars{inset:32px 16px auto}}
+.card{flex:0 0 100%;scroll-snap-align:center;position:relative;overflow:hidden;padding:64px 28px 92px;display:flex;flex-direction:column;justify-content:center;background:var(--c);color:var(--t)}
+.card .stars{position:absolute;inset:0;pointer-events:none}
+.card .stars svg{position:absolute;fill:var(--s)}
+@media (prefers-reduced-motion:no-preference){.card .stars svg{animation:tw 2.6s ease-in-out infinite}}
+@keyframes tw{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.55) rotate(25deg);opacity:.55}}
+.kick{font-weight:600;font-size:17px;margin:0 0 6px;position:relative}
+.big{font-family:"Bagel Fat One",system-ui,sans-serif;font-weight:400;font-size:clamp(96px,34vw,168px);line-height:.88;margin:0;position:relative;letter-spacing:-.01em}
+.big.s{font-size:clamp(64px,20vw,104px)}
+.lab{font-family:"Bagel Fat One",system-ui,sans-serif;font-size:clamp(28px,8vw,40px);line-height:1.05;margin:10px 0 0;position:relative}
+.note{font-size:17px;margin:18px 0 0;max-width:30ch;position:relative}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative}
+.chips span{border:2px solid currentColor;border-radius:99px;padding:5px 12px;font-weight:600;font-size:15px}
+.hello .big{font-size:clamp(58px,17vw,88px);line-height:.95}
+.hello .big.long{font-size:clamp(34px,10vw,48px)}
+.nav{position:absolute;inset:auto 16px 22px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+@media(min-width:500px){.nav{bottom:40px}}
+.nav button,.copy{font:700 15px "Instrument Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:0;cursor:pointer;background:var(--fg,#fff);color:var(--bk,#14123b)}
+.nav button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid var(--fg,#fff);outline-offset:3px}
+.nav .count{font-weight:700;color:var(--fg,#fff);font-size:14px}
+.copy{margin-top:22px;align-self:flex-start;position:relative;background:var(--t);color:var(--c)}
+.make{display:flex;flex-direction:column;gap:10px;margin-top:18px;position:relative;z-index:6}.make label{font-weight:600}.make textarea{font:16px "Instrument Sans",sans-serif;padding:12px;border-radius:14px;border:2px solid var(--t);background:color-mix(in srgb,var(--c) 70%,#fff);color:var(--t);resize:vertical}.make .copy{margin-top:4px}.msg{margin:0;font-weight:600;min-height:1.5em}
+
+.card::after{content:"";position:absolute;inset:-2px;pointer-events:none;z-index:1;
+ background:
+  repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 2px,transparent 2px 7px),
+  linear-gradient(115deg,transparent 18%,#ff4fd8 30%,#45e6ff 40%,#fff36b 50%,#7dffb0 58%,#b48cff 68%,transparent 82%);
+ background-size:100% 100%,260% 260%;
+ background-position:0 0,var(--hx,30%) var(--hy,30%);
+ mix-blend-mode:overlay;opacity:.75}
+.card.dk::after{mix-blend-mode:color-dodge;opacity:.5}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+ background:radial-gradient(circle at var(--gx,70%) var(--gy,20%),rgba(255,255,255,.45),transparent 40%);mix-blend-mode:soft-light}
+.card>*{z-index:2}
+.big{background:linear-gradient(105deg,var(--t) 42%,#ff8de8 47%,#8ff3ff 50%,#fff79a 53%,var(--t) 58%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.deck{transition:transform .25s ease-out;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+@media (prefers-reduced-motion:no-preference){
+ .card::after{animation:holo 7s ease-in-out infinite alternate}
+ .big{animation:glint 4.5s ease-in-out infinite}
+}
+@keyframes holo{0%{background-position:0 0,0% 10%}100%{background-position:0 0,100% 90%}}
+@keyframes glint{0%,35%{background-position:100% 0}75%,100%{background-position:0% 0}}
+.tap{position:absolute;top:60px;bottom:90px;width:30%;z-index:4;background:none;border:0;cursor:pointer;padding:0}
+.tap.l{left:0}.tap.r{right:0}
+.tap:focus-visible{outline:none}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bars" id="bars"></div>
+  <main class="deck" id="deck" tabindex="0" aria-label="Career Wrapped 2026 story cards"></main>
+  <button class="tap l" id="tl" aria-label="Previous card"></button>
+  <button class="tap r" id="tr" aria-label="Next card"></button>
+  <div class="nav">
+    <button id="prev">Back</button>
+    <span class="count" id="count" aria-live="polite"></span>
+    <button id="next">Next</button>
+  </div>
+</div>
+<script>
+{
+/* ✦ Make it yours: edit STATS by hand, or deploy and use the "Make my Wrapped" box. */
+const WHO = { name: "Sofia", year: 2026 };
+
+// c = card color, t = text color, s = star color
+const STATS = [
+  { kind:"hello", kick:"Everyone's making a recap,", big:"so I made one.", note:"My year at SubQ, wrapped.", c:"#2433ff", t:"#fffdf6", s:"#ffe14d" },
+  { big:"4", lab:"events, 4 continents", chips:["Singapore","Rio de Janeiro","San Francisco","Sydney"], c:"#ffe14d", t:"#14123b", s:"#2433ff" },
+  { big:"750+", size:"s", lab:"signups", note:"Singapore sold out. Rio had a 214-person waitlist.", c:"#ff6fb5", t:"#14123b", s:"#fffdf6" },
+  { big:"4", lab:"days from idea to dinner in SF", note:"A recruiting dinner for 11 researchers. Great food, in a city I'd just landed in.", c:"#14123b", t:"#ffe14d", s:"#ff6fb5" },
+  { big:"151", size:"s", lab:"interviews scheduled", note:"Me & Ashby vs. the world.", c:"#6ff0c0", t:"#14123b", s:"#2433ff" },
+  { big:"27", lab:"new hires onboarded", note:"17 of them in 3 months.", c:"#2433ff", t:"#fffdf6", s:"#6ff0c0" },
+  { big:"∞", lab:"SOPs created 😅", c:"#ffe14d", t:"#14123b", s:"#ff6fb5" },
+  { big:"1", lab:"HR system rebuilt", note:"Shout out @Rippling.", c:"#ff6fb5", t:"#14123b", s:"#ffe14d" },
+  { big:"1", lab:"promotion", note:"Hello, People Operations.", c:"#14123b", t:"#fffdf6", s:"#ffe14d" },
+  { kind:"hello", kick:"2027 loading…", big:"SF. More events.", note:"Here's to recruiting, better connections and building community. Let's chat :)", c:"#2433ff", t:"#ffe14d", s:"#fffdf6" },
+  { kind:"hello", kick:"This page is open source.", big:"Make your own.", make:true, c:"#6ff0c0", t:"#14123b", s:"#ff6fb5" }
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const star = (x,y,r,d) => `<svg viewBox="0 0 24 24" style="left:${x}%;top:${y}%;width:${r}px;height:${r}px;animation-delay:${d}s"><path d="M12 0c.7 6.4 5.6 11.3 12 12-6.4.7-11.3 5.6-12 12-.7-6.4-5.6-11.3-12-12C6.4 11.3 11.3 6.4 12 0z"/></svg>`;
+const seeded = i => { let a = (i+1)*9301; return () => (a = (a*49297+233280)%233280)/233280; };
+const stars = i => { const r = seeded(i); return Array.from({length:7},(_,k)=>star(r()*88+2, k<3? r()*18+4 : r()*20+72, 10+r()*30, (r()*2.6).toFixed(2))).join(''); };
+
+const deck = document.getElementById('deck'), bars = document.getElementById('bars'), count = document.getElementById('count');
+const PALETTE = [["#2433ff","#fffdf6","#ffe14d"],["#ffe14d","#14123b","#2433ff"],["#ff6fb5","#14123b","#fffdf6"],["#14123b","#ffe14d","#ff6fb5"],["#6ff0c0","#14123b","#2433ff"]];
+let cards = [], fills = [], cur = 0, LIST = STATS;
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.intersectionRatio>.6 && show(cards.indexOf(e.target))), {root:deck, threshold:[.6]});
+
+const render = list => {
+  LIST = list.map((s,i)=>{ const p = PALETTE[i%PALETTE.length]; return {c:p[0],t:p[1],s:p[2],...s}; });
+  deck.innerHTML = LIST.map((s,i)=>`
+  <section class="card ${s.kind||''} ${s.c==='#14123b'||s.c==='#2433ff'?'dk':''}" style="--c:${esc(s.c)};--t:${esc(s.t)};--s:${esc(s.s)}" aria-label="Card ${i+1} of ${LIST.length}">
+    <div class="stars">${stars(i)}</div>
+    ${s.kick?`<p class="kick">${esc(s.kick)}</p>`:''}
+    <h2 class="big ${String(s.big).length>3&&!s.kind?'s':''} ${s.size||''} ${Math.max(...String(s.big).split(/\s+/).map(w=>w.length))>7?'long':''}">${esc(s.big)}</h2>
+    ${s.lab?`<p class="lab">${esc(s.lab)}</p>`:''}
+    ${Array.isArray(s.chips)?`<div class="chips">${s.chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}
+    ${s.note?`<p class="note">${esc(s.note)}</p>`:''}
+    ${s.make?`<form class="make" id="make"><label for="notes">Paste notes about your year. Wins, numbers, trips, anything.</label><textarea id="notes" rows="6" placeholder="Hosted 3 meetups, shipped our app, ran my first half marathon…"></textarea><button class="copy" id="go">Make my Wrapped</button><p class="msg" id="msg" aria-live="polite"></p></form>`:''}
+  </section>`).join('');
+  bars.innerHTML = LIST.map(()=>'<i><b></b></i>').join('');
+  cards.forEach(c=>io.unobserve(c));
+  cards = [...deck.children]; fills = [...bars.querySelectorAll('b')];
+  cards.forEach(c => io.observe(c));
+  const f = document.getElementById('make'); f && f.addEventListener('submit', make);
+  deck.scrollTo({left:0}); show(0);
+};
+const show = i => { if(i<0) return; cur = i; const s = LIST[i];
+  document.body.style.setProperty('--bg', s.c);
+  document.documentElement.style.setProperty('--fg', s.t);
+  document.documentElement.style.setProperty('--bk', s.c);
+  fills.forEach((f,k)=> f.style.width = k<=i ? '100%' : '0');
+  count.textContent = `${i+1} / ${LIST.length}`;
+  document.getElementById('prev').disabled = i===0;
+  document.getElementById('next').textContent = i===LIST.length-1 ? 'Replay' : 'Next';
+};
+const go = i => { i = (i+LIST.length)%LIST.length; cards[i].scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', inline:'center', block:'nearest'}); };
+
+async function make(e){
+  e.preventDefault();
+  const notes = document.getElementById('notes').value.trim(), msg = document.getElementById('msg'), btn = document.getElementById('go');
+  if(!notes){ msg.textContent = 'Add a few notes about your year first.'; return; }
+  btn.disabled = true; msg.textContent = 'Wrapping your year…';
+  try{
+    const r = await fetch('/api/wrap',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({notes})});
+    const d = await r.json();
+    if(!r.ok || !Array.isArray(d.cards)) throw new Error(d.error||'Something went wrong');
+    render([...d.cards, {kind:"hello", kick:"Made with an open source template.", big:"Make your own.", note:"Fork it, swap the notes, post your year.", make:true}]);
+  }catch(err){ msg.textContent = 'Couldn\'t make your cards: ' + err.message + '. Try again.'; btn.disabled = false; }
+}
+
+document.getElementById('prev').onclick = () => cur>0 && go(cur-1);
+document.getElementById('next').onclick = () => go(cur+1);
+document.getElementById('tl').onclick = () => cur>0 && go(cur-1);
+document.getElementById('tr').onclick = () => cur<LIST.length-1 && go(cur+1);
+addEventListener('keydown', e => { if(e.target.tagName==='TEXTAREA') return; if(e.key==='ArrowRight'){e.preventDefault();cur<LIST.length-1&&go(cur+1)} if(e.key==='ArrowLeft'){e.preventDefault();cur>0&&go(cur-1)} });
+
+const stage=document.querySelector('.stage');
+const tilt=e=>{const r=deck.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;if(x<0||x>1||y<0||y>1)return;
+ const c=cards[cur];if(!c)return;c.style.setProperty('--hx',`${x*100}%`);c.style.setProperty('--hy',`${y*100}%`);c.style.setProperty('--gx',`${x*100}%`);c.style.setProperty('--gy',`${y*100}%`);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&e.pointerType==='mouse'){deck.style.setProperty('--ry',`${(x-.5)*8}deg`);deck.style.setProperty('--rx',`${(.5-y)*8}deg`)}};
+addEventListener('pointermove',tilt);
+deck.addEventListener('pointerleave',()=>{deck.style.setProperty('--rx','0deg');deck.style.setProperty('--ry','0deg')});
+render(STATS);
+}
+</script>
+</body>
+</html>
