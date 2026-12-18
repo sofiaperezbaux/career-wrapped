@@ -1,11 +1,23 @@
 // Turns someone's notes about their year into Wrapped cards, using SubQ Savant.
 const API = process.env.WRAPPED_API_URL || 'https://api.subq.ai/v1/chat/completions';
-const MODEL = process.env.WRAPPED_MODEL || 'subq-preview';
+const BASE = API.replace(/\/chat\/completions$/, '');
+const auth = () => ({ 'Authorization': `Bearer ${process.env.SUBQ_API_KEY}` });
+
+// Use WRAPPED_MODEL if set, otherwise ask the API which models this key can use and pick Savant.
+let MODEL = process.env.WRAPPED_MODEL;
+async function pickModel() {
+  if (MODEL) return MODEL;
+  const r = await fetch(`${BASE}/models`, { headers: auth() });
+  const ids = ((await r.json()).data || []).map(m => m.id);
+  console.log('available models:', ids.join(', '));
+  MODEL = ids.filter(id => /savant/i.test(id)).sort().pop() || ids[0];
+  return MODEL;
+}
 
 async function generateText({ model, prompt }) {
   const r = await fetch(API, {
     method: 'POST',
-    headers: { 'Authorization': `Bearer ${process.env.SUBQ_API_KEY}`, 'Content-Type': 'application/json' },
+    headers: { ...auth(), 'Content-Type': 'application/json' },
     body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }] })
   });
   if (!r.ok) throw new Error(`API ${r.status}: ${(await r.text()).slice(0, 300)}`);
@@ -29,7 +41,7 @@ export default async function handler(req, res) {
   const notes = String(req.body?.notes || '').slice(0, 8000).trim();
   if (!notes) return res.status(400).json({ error: 'Add some notes about your year' });
   try {
-    const { text } = await generateText({ model: MODEL, prompt: PROMPT(notes) });
+    const { text } = await generateText({ model: await pickModel(), prompt: PROMPT(notes) });
         const json = text.slice(text.indexOf('['), text.lastIndexOf(']') + 1);
     const cards = JSON.parse(json)
       .filter(c => c && c.big)
