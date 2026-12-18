@@ -20,6 +20,7 @@ export default async function handler(req, res) {
   if (!notes) return res.status(400).json({ error: 'Add some notes about your year' });
   try {
     const { text } = await generateText({ model: MODEL, prompt: PROMPT(notes) });
+    console.log('model reply:', text.slice(0, 500));
     const json = text.slice(text.indexOf('['), text.lastIndexOf(']') + 1);
     const cards = JSON.parse(json)
       .filter(c => c && c.big)
@@ -27,6 +28,7 @@ export default async function handler(req, res) {
       .map(({ kind, kick, big, lab, note, chips }) => ({ kind, kick, big, lab, note, chips }));
     res.status(200).json({ cards });
   } catch (e) {
+    console.error('wrap failed:', e?.message || e);
     res.status(500).json({ error: 'The model did not return cards' });
   }
 }
