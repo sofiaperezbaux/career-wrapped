@@ -1,6 +1,5 @@
 {
   "name": "career-wrapped",
   "private": true,
-  "type": "module",
-  "dependencies": { "ai": "^7.1.0" }
+  "type": "module"
 }
