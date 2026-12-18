@@ -2,5 +2,5 @@
   "name": "career-wrapped",
   "private": true,
   "type": "module",
-  "dependencies": { "ai": "^5.0.0" }
+  "dependencies": { "ai": "^7.1.0" }
 }
