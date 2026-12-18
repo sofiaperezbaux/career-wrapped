@@ -1,7 +1,17 @@
-// Turns someone's notes about their year into Wrapped cards, using an open model through Vercel AI Gateway.
-import { generateText } from 'ai';
+// Turns someone's notes about their year into Wrapped cards, using SubQ Savant.
+const API = process.env.WRAPPED_API_URL || 'https://api.subq.ai/v1/chat/completions';
+const MODEL = process.env.WRAPPED_MODEL || 'subq-preview';
 
-const MODEL = process.env.WRAPPED_MODEL || 'subquadratic/subq-savant-1.4';
+async function generateText({ model, prompt }) {
+  const r = await fetch(API, {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${process.env.SUBQ_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }] })
+  });
+  if (!r.ok) throw new Error(`API ${r.status}: ${(await r.text()).slice(0, 300)}`);
+  const d = await r.json();
+  return { text: d.choices?.[0]?.message?.content || '' };
+}
 
 const PROMPT = notes => `You make a "Wrapped" recap of someone's year, like Spotify Wrapped.
 From the notes below, write 6 to 9 cards. Return ONLY a JSON array, no prose, no code fences.
@@ -20,8 +30,7 @@ export default async function handler(req, res) {
   if (!notes) return res.status(400).json({ error: 'Add some notes about your year' });
   try {
     const { text } = await generateText({ model: MODEL, prompt: PROMPT(notes) });
-    console.log('model reply:', text.slice(0, 500));
-    const json = text.slice(text.indexOf('['), text.lastIndexOf(']') + 1);
+        const json = text.slice(text.indexOf('['), text.lastIndexOf(']') + 1);
     const cards = JSON.parse(json)
       .filter(c => c && c.big)
       .slice(0, 10)
